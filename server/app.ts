@@ -34,7 +34,7 @@ export function createApp(customRepository?: IOperationalRepository): CreateAppR
   // Security & CORS headers (never expose wildcard CORS with credentials; allow configured APP_URL / same-origin)
   app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
     const origin = req.headers.origin;
     const configuredUrl = process.env.APP_URL?.trim();

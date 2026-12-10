@@ -6,6 +6,7 @@ import {
   Cpu,
   Layers,
   Map as MapIcon,
+  MapPin,
   Package,
   RotateCcw,
   Truck,
@@ -25,12 +26,14 @@ import { AgentOrchestrationPage } from './pages/AgentOrchestrationPage.tsx';
 import { CommandCentrePage } from './pages/CommandCentrePage.tsx';
 import { FleetOperationsPage } from './pages/FleetOperationsPage.tsx';
 import { IncidentIntelligencePage } from './pages/IncidentIntelligencePage.tsx';
+import { LiveIncidentMapPage } from './pages/LiveIncidentMapPage.tsx';
 import { MissionControlPage } from './pages/MissionControlPage.tsx';
 import { ResourceOperationsPage } from './pages/ResourceOperationsPage.tsx';
 import { RouteIntelligencePage } from './pages/RouteIntelligencePage.tsx';
 
 type NavPage =
   | 'command'
+  | 'map'
   | 'incidents'
   | 'resources'
   | 'fleet'
@@ -40,6 +43,7 @@ type NavPage =
 
 const NAV_ITEMS: Array<{ id: NavPage; label: string; icon: React.FC<{ className?: string }> }> = [
   { id: 'command', label: 'Command Centre', icon: Layers },
+  { id: 'map', label: 'Live Incident Map', icon: MapPin },
   { id: 'incidents', label: 'Incident Intelligence', icon: AlertOctagon },
   { id: 'resources', label: 'Resource Operations', icon: Package },
   { id: 'fleet', label: 'Fleet Operations', icon: Truck },
@@ -142,10 +146,12 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B1118] text-slate-200 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4EDE3] text-[#39312C] flex items-center justify-center">
         <div className="space-y-2 text-center">
-          <div className="font-display text-lg font-semibold tracking-tight">RESQ.AI</div>
-          <div className="font-mono text-xs text-slate-400">
+          <div className="font-display text-lg font-semibold tracking-tight text-[#39312C]">
+            RESQ.AI
+          </div>
+          <div className="font-mono text-xs text-[#8A7567]">
             Loading operational command state...
           </div>
         </div>
@@ -155,16 +161,16 @@ export default function App() {
 
   if (loadError || !state) {
     return (
-      <div className="min-h-screen bg-[#0B1118] text-slate-200 flex items-center justify-center p-6">
-        <div className="max-w-md border border-red-900/60 bg-[#111923] rounded p-6 space-y-3">
-          <h1 className="font-display text-lg font-semibold text-red-400">
+      <div className="min-h-screen bg-[#F4EDE3] text-[#39312C] flex items-center justify-center p-6">
+        <div className="max-w-md border border-[#C94F45]/35 bg-[#FFFCF7] rounded-lg p-6 space-y-3 shadow-[0_2px_8px_rgba(57,49,44,0.08)]">
+          <h1 className="font-display text-lg font-semibold text-[#C94F45]">
             Backend Connection Unavailable
           </h1>
-          <p className="text-xs text-slate-400">{loadError ?? 'No state returned.'}</p>
+          <p className="text-xs text-[#8A7567]">{loadError ?? 'No state returned.'}</p>
           <button
             type="button"
             onClick={loadState}
-            className="px-4 py-2 text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white rounded"
+            className="px-4 py-2 text-xs font-semibold bg-[#B96548] hover:bg-[#914B37] text-[#FFFCF7] rounded-md transition-colors"
           >
             Retry Connection
           </button>
@@ -174,15 +180,16 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1118] text-slate-100 flex">
+    <div className="min-h-screen bg-[#F4EDE3] text-[#39312C] flex">
       {/* Left Navigation Sidebar */}
-      <aside className="w-60 shrink-0 border-r border-[#233042] bg-[#0E151F] flex flex-col justify-between hidden md:flex">
+      <aside className="w-60 shrink-0 border-r border-[#EBD5C7] bg-[#FFFCF7] flex flex-col justify-between hidden md:flex shadow-[1px_0_4px_rgba(57,49,44,0.03)]">
         <div>
-          <div className="px-5 py-4 border-b border-[#233042]">
-            <div className="font-display text-lg font-bold tracking-tight text-slate-100">
+          <div className="px-5 py-4 border-b border-[#EBD5C7]">
+            <div className="font-display text-lg font-bold tracking-tight text-[#39312C] flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#B96548]" aria-hidden="true" />
               RESQ.AI
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+            <div className="text-[11px] text-[#8A7567] mt-1 leading-snug">
               Intelligence that coordinates action when every minute matters.
             </div>
           </div>
@@ -197,13 +204,13 @@ export default function App() {
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => setActivePage(item.id)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded transition-colors text-left whitespace-nowrap ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-md transition-colors text-left whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#172333] text-sky-400 border border-[#2B405A]'
-                      : 'text-slate-300 hover:bg-[#141E2B] hover:text-slate-100 border border-transparent'
+                      ? 'bg-[#EBD5C7] text-[#914B37] border border-[#B96548]/30 font-semibold shadow-2xs'
+                      : 'text-[#8A7567] hover:bg-[#F4EDE3] hover:text-[#39312C] border border-transparent'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#B96548]' : ''}`} />
                   <span className="truncate">{item.label}</span>
                 </button>
               );
@@ -211,10 +218,10 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#233042] text-[11px] text-slate-500 space-y-1.5">
-          <div className="font-mono text-amber-400">SIMULATED SCENARIO</div>
-          <div>Andhra Pradesh Delta Exercise</div>
-          <div className="font-mono text-slate-400">
+        <div className="p-4 border-t border-[#EBD5C7] bg-[#F4EDE3]/45 text-[11px] text-[#8A7567] space-y-1.5">
+          <div className="font-mono font-semibold text-[#B37E20]">SIMULATED SCENARIO</div>
+          <div className="text-[#39312C] font-medium">Andhra Pradesh Delta Exercise</div>
+          <div className="font-mono text-[#8A7567]">
             Store: {state.scenarioInfo.storageMode}
           </div>
         </div>
@@ -223,19 +230,19 @@ export default function App() {
       {/* Main Operational Workspace */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Command Header */}
-        <header className="border-b border-[#233042] bg-[#111923] px-5 py-3 flex flex-wrap items-center justify-between gap-4">
+        <header className="border-b border-[#EBD5C7] bg-[#FFFCF7] px-5 py-3 flex flex-wrap items-center justify-between gap-4 shadow-[0_1px_3px_rgba(57,49,44,0.04)]">
           <div className="flex items-center gap-4 min-w-0">
-            <span className="md:hidden font-display text-base font-bold text-slate-100">
+            <span className="md:hidden font-display text-base font-bold text-[#39312C]">
               RESQ.AI
             </span>
-            <div className="text-xs text-slate-400 truncate">
-              <span className="text-slate-200 font-medium">
+            <div className="text-xs text-[#8A7567] truncate">
+              <span className="text-[#39312C] font-semibold">
                 {NAV_ITEMS.find((n) => n.id === activePage)?.label}
               </span>
-              <span className="mx-2 text-slate-600" aria-hidden="true">
+              <span className="mx-2 text-[#EBD5C7]" aria-hidden="true">
                 /
               </span>
-              <span>{state.scenarioInfo.region}</span>
+              <span className="text-[#8A7567]">{state.scenarioInfo.region}</span>
             </div>
           </div>
 
@@ -244,9 +251,9 @@ export default function App() {
               type="button"
               disabled={isExecuting}
               onClick={handleResetScenario}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-transparent hover:bg-[#192433] border border-[#2B3B4E] text-slate-300 rounded transition-colors whitespace-nowrap shrink-0 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#FFFCF7] hover:bg-[#EBD5C7]/50 border border-[#D9C0B0] text-[#39312C] rounded-md transition-colors whitespace-nowrap shrink-0 disabled:opacity-40"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 text-[#8A7567]" />
               Reset Scenario
             </button>
 
@@ -254,7 +261,7 @@ export default function App() {
               type="button"
               disabled={isExecuting}
               onClick={handleInitiateSwarm}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] disabled:bg-[#0369A1]/60 text-white rounded transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#B96548] hover:bg-[#914B37] disabled:bg-[#B96548]/60 text-[#FFFCF7] rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0"
             >
               <Activity className="w-3.5 h-3.5" />
               {isExecuting ? 'SWARM EXECUTING...' : 'INITIATE SWARM RESPONSE'}
@@ -263,17 +270,17 @@ export default function App() {
         </header>
 
         {/* Mobile Nav Strip */}
-        <div className="md:hidden border-b border-[#233042] bg-[#0E151F] px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <div className="md:hidden border-b border-[#EBD5C7] bg-[#FFFCF7] px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
               aria-current={activePage === item.id ? 'page' : undefined}
               onClick={() => setActivePage(item.id)}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded whitespace-nowrap shrink-0 ${
+              className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 ${
                 activePage === item.id
-                  ? 'bg-[#172333] text-sky-400'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#EBD5C7] text-[#914B37] border border-[#B96548]/30 font-semibold'
+                  : 'text-[#8A7567] hover:bg-[#F4EDE3] hover:text-[#39312C] border border-transparent'
               }`}
             >
               {item.label}
@@ -282,9 +289,9 @@ export default function App() {
         </div>
 
         {/* Honest Simulation Notice */}
-        <div className="border-b border-[#233042] bg-[#0D141D] px-5 py-2 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
-          <span>{state.scenarioInfo.simulationNotice}</span>
-          <span className="font-mono text-[11px] text-slate-500">
+        <div className="border-b border-[#EBD5C7] bg-[#EBD5C7]/35 px-5 py-2 text-xs text-[#39312C] flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[#8A7567]">{state.scenarioInfo.simulationNotice}</span>
+          <span className="font-mono text-[11px] text-[#8A7567]">
             Updated {new Date(state.scenarioInfo.lastUpdated).toLocaleTimeString()}
           </span>
         </div>
@@ -294,21 +301,21 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="border-b border-sky-900/60 bg-sky-950/30 px-5 py-2.5 text-xs text-sky-300 flex flex-wrap items-center justify-between gap-4"
+            className="border-b border-[#B96548]/35 bg-[#EBD5C7]/60 px-5 py-2.5 text-xs text-[#914B37] flex flex-wrap items-center justify-between gap-4"
           >
-            <span className="font-mono truncate">{activeStepText}</span>
+            <span className="font-mono truncate font-medium">{activeStepText}</span>
             <div className="flex items-center gap-3 font-mono text-[11px]">
               {liveSteps.map((s) => (
                 <span
                   key={s.stepOrder}
                   className={
                     s.status === 'Running'
-                      ? 'text-sky-300 font-semibold'
+                      ? 'text-[#B96548] font-semibold'
                       : s.status === 'Completed' || s.status === 'Completed with Warnings'
-                        ? 'text-emerald-400'
+                        ? 'text-[#5E664C]'
                         : s.status === 'Failed'
-                          ? 'text-red-400'
-                          : 'text-slate-500'
+                          ? 'text-[#C94F45]'
+                          : 'text-[#8A7567]'
                   }
                 >
                   0{s.stepOrder}:{s.status}
@@ -322,13 +329,13 @@ export default function App() {
         {actionError && (
           <div
             role="alert"
-            className="border-b border-red-900/60 bg-red-950/30 px-5 py-2.5 text-xs text-red-300 flex items-center justify-between gap-4"
+            className="border-b border-[#C94F45]/35 bg-[#C94F45]/10 px-5 py-2.5 text-xs text-[#C94F45] flex items-center justify-between gap-4"
           >
             <span>{actionError}</span>
             <button
               type="button"
               onClick={() => setActionError(null)}
-              className="text-red-200 hover:underline"
+              className="text-[#C94F45] font-semibold hover:underline"
             >
               Dismiss
             </button>
@@ -337,13 +344,13 @@ export default function App() {
 
         {/* Latest Swarm Execution Summary Banner */}
         {lastRunBanner && !isExecuting && (
-          <div className="border-b border-[#233042] bg-[#131E2B] px-5 py-2.5 text-xs space-y-1">
+          <div className="border-b border-[#EBD5C7] bg-[#FFFCF7] px-5 py-2.5 text-xs space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono font-semibold text-sky-400">
+                <span className="font-mono font-semibold text-[#B96548]">
                   {lastRunBanner.runId}
                 </span>
-                <span className="text-slate-300">
+                <span className="text-[#39312C]">
                   {lastRunBanner.summary.missionsGenerated} missions generated ·{' '}
                   {lastRunBanner.summary.vehiclesAssigned} vehicles assigned ·{' '}
                   {lastRunBanner.summary.routesRejected} unsafe routes rejected ·{' '}
@@ -353,7 +360,7 @@ export default function App() {
                   lastRunBanner.summary.totalShortages.foodPackets > 0 ||
                   lastRunBanner.summary.totalShortages.medicalKits > 0 ||
                   lastRunBanner.summary.totalShortages.emergencySupplyKits > 0) && (
-                  <span className="font-mono text-amber-400">
+                  <span className="font-mono text-[#B37E20]">
                     Shortage: {lastRunBanner.summary.totalShortages.waterLiters.toLocaleString()}L water ·{' '}
                     {lastRunBanner.summary.totalShortages.foodPackets.toLocaleString()} food ·{' '}
                     {lastRunBanner.summary.totalShortages.medicalKits} med ·{' '}
@@ -365,22 +372,22 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActivePage('agents')}
-                  className="text-sky-400 hover:text-sky-300 font-medium"
+                  className="text-[#B96548] hover:text-[#914B37] font-medium"
                 >
                   Inspect Agent Trace
                 </button>
                 <button
                   type="button"
                   onClick={() => setLastRunBanner(null)}
-                  className="text-slate-500 hover:text-slate-300"
+                  className="text-[#8A7567] hover:text-[#39312C]"
                 >
                   Dismiss
                 </button>
               </div>
             </div>
-            <div className="text-slate-400">
+            <div className="text-[#8A7567]">
               {lastRunBanner.aiContextSummary}{' '}
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-[#8A7567]">
                 [{lastRunBanner.aiMode}]
               </span>
             </div>
@@ -397,6 +404,15 @@ export default function App() {
               resetCounter={resetCounter}
               onInitiateSwarm={handleInitiateSwarm}
               onNavigate={setActivePage}
+            />
+          )}
+          {activePage === 'map' && (
+            <LiveIncidentMapPage
+              state={state}
+              isExecuting={isExecuting}
+              resetCounter={resetCounter}
+              onInitiateSwarm={handleInitiateSwarm}
+              onBackToCommand={() => setActivePage('command')}
             />
           )}
           {activePage === 'incidents' && (

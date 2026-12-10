@@ -59,7 +59,7 @@ export const AgentOrchestrationPage: React.FC<AgentOrchestrationPageProps> = ({
             type="button"
             disabled={isExecuting}
             onClick={onInitiateSwarm}
-            className="px-4 py-2 text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-50 text-white rounded transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold bg-[#B96548] hover:bg-[#914B37] disabled:opacity-50 text-[#FFFCF7] rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0"
           >
             {isExecuting ? 'Running Pipeline...' : 'Run Swarm Pipeline'}
           </button>
@@ -78,18 +78,18 @@ export const AgentOrchestrationPage: React.FC<AgentOrchestrationPageProps> = ({
           return (
             <div
               key={agent.step}
-              className="border border-[#233042] bg-[#111923] rounded p-3.5 flex flex-col justify-between space-y-2"
+              className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-3.5 flex flex-col justify-between space-y-2 shadow-[0_1px_3px_rgba(57,49,44,0.06)]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono text-sky-400">STEP 0{agent.step}</span>
+                  <span className="font-mono font-semibold text-[#B96548]">STEP 0{agent.step}</span>
                   <ConditionLabel condition={displayStatus} />
                 </div>
-                <h3 className="text-sm font-semibold text-slate-100 mt-1">{agent.name}</h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{agent.role}</p>
+                <h3 className="text-sm font-semibold text-[#39312C] mt-1">{agent.name}</h3>
+                <p className="text-xs text-[#8A7567] mt-1 leading-relaxed">{agent.role}</p>
               </div>
               {exec && !isExecuting && (
-                <div className="pt-2 border-t border-[#1D2836] font-mono text-[11px] text-slate-500">
+                <div className="pt-2 border-t border-[#EBD5C7]/60 font-mono text-[11px] text-[#8A7567]">
                   Duration: {exec.durationMs} ms
                 </div>
               )}
@@ -100,20 +100,20 @@ export const AgentOrchestrationPage: React.FC<AgentOrchestrationPageProps> = ({
 
       {/* Run History Selector & Execution Trace */}
       {state.swarmRuns.length === 0 ? (
-        <div className="border border-[#233042] bg-[#111923] rounded p-6 text-xs text-slate-400">
+        <div className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-6 text-xs text-[#8A7567] shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
           No swarm runs recorded yet. Trigger INITIATE SWARM RESPONSE to inspect structured agent
           inputs, decisions, explanations, and warnings.
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#233042] bg-[#111923] rounded p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-4 shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
             <div className="flex items-center gap-3 text-xs">
-              <span className="text-slate-400">Execution History:</span>
+              <span className="text-[#8A7567] font-medium">Execution History:</span>
               <select
                 aria-label="Execution history run selector"
                 value={safeRunIndex}
                 onChange={(e) => setSelectedRunIndex(Number(e.target.value))}
-                className="px-3 py-1.5 bg-[#0B1118] border border-[#233042] rounded font-mono text-slate-100"
+                className="px-3 py-1.5 bg-[#FFFCF7] border border-[#D9C0B0] rounded-md font-mono text-[#39312C]"
               >
                 {state.swarmRuns.map((run, idx) => (
                   <option key={run.runId} value={idx}>
@@ -124,7 +124,7 @@ export const AgentOrchestrationPage: React.FC<AgentOrchestrationPageProps> = ({
             </div>
 
             {selectedRun && (
-              <div className="font-mono text-xs text-slate-400 flex flex-wrap items-center gap-4">
+              <div className="font-mono text-xs text-[#8A7567] flex flex-wrap items-center gap-4">
                 <span>Incidents: {selectedRun.summary.incidentsAnalyzed}</span>
                 <span>Missions: {selectedRun.summary.missionsGenerated}</span>
                 <span>Vehicles: {selectedRun.summary.vehiclesAssigned}</span>
@@ -136,80 +136,80 @@ export const AgentOrchestrationPage: React.FC<AgentOrchestrationPageProps> = ({
 
           {selectedRun && (
             <>
-              <div className="border border-[#233042] bg-[#111923] rounded p-4 text-xs space-y-1">
+              <div className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-4 text-xs space-y-1 shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-200">
+                  <span className="font-semibold text-[#39312C]">
                     Swarm Executive Summary
                   </span>
-                  <span className="font-mono text-[11px] text-slate-500">
+                  <span className="font-mono text-[11px] text-[#8A7567]">
                     Summary engine: {selectedRun.aiMode}
                   </span>
                 </div>
-                <p className="text-slate-300 leading-relaxed">{selectedRun.aiContextSummary}</p>
+                <p className="text-[#39312C] leading-relaxed">{selectedRun.aiContextSummary}</p>
               </div>
 
               <div className="space-y-4">
                 {selectedRun.agentRecords.map((rec) => (
                   <div
                     key={rec.id}
-                    className="border border-[#233042] bg-[#111923] rounded p-4 space-y-3"
+                    className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-4 space-y-3 shadow-[0_1px_3px_rgba(57,49,44,0.06)]"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#1D2836]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#EBD5C7]">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-sky-400">
+                        <span className="font-mono text-xs font-semibold text-[#B96548]">
                           0{rec.stepOrder}
                         </span>
-                        <h4 className="text-sm font-semibold text-slate-100">{rec.agentName}</h4>
+                        <h4 className="text-sm font-semibold text-[#39312C]">{rec.agentName}</h4>
                         <ConditionLabel condition={rec.status} />
                       </div>
-                      <div className="font-mono text-xs text-slate-500">
+                      <div className="font-mono text-xs text-[#8A7567]">
                         {new Date(rec.timestamp).toLocaleTimeString()} · {rec.durationMs} ms
                       </div>
                     </div>
 
-                    <div className="text-xs text-slate-400">
-                      <span className="text-slate-300 font-medium">Task Performed: </span>
+                    <div className="text-xs text-[#8A7567]">
+                      <span className="text-[#39312C] font-medium">Task Performed: </span>
                       {rec.taskPerformed}
                     </div>
 
-                    <div className="text-xs text-slate-200 leading-relaxed">
-                      <span className="text-slate-400 font-medium">Important Decision: </span>
+                    <div className="text-xs text-[#39312C] leading-relaxed">
+                      <span className="text-[#8A7567] font-medium">Important Decision: </span>
                       {rec.decision}
                     </div>
 
-                    <div className="text-xs text-sky-300/90 leading-relaxed">
-                      <span className="text-slate-400 font-medium">Decision Rationale: </span>
+                    <div className="text-xs text-[#914B37] leading-relaxed">
+                      <span className="text-[#8A7567] font-medium">Decision Rationale: </span>
                       {rec.explanation}
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                      <div className="bg-[#0B1118] border border-[#1D2836] rounded p-3">
-                        <div className="font-mono text-[11px] text-slate-400 mb-1.5">
+                      <div className="bg-[#F4EDE3]/65 border border-[#EBD5C7] rounded-md p-3">
+                        <div className="font-mono text-[11px] font-medium text-[#8A7567] mb-1.5">
                           Structured Input Summary
                         </div>
-                        <pre className="font-mono text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap">
+                        <pre className="font-mono text-[11px] text-[#39312C] overflow-x-auto whitespace-pre-wrap">
                           {JSON.stringify(rec.inputSummary, null, 2)}
                         </pre>
                       </div>
-                      <div className="bg-[#0B1118] border border-[#1D2836] rounded p-3">
-                        <div className="font-mono text-[11px] text-slate-400 mb-1.5">
+                      <div className="bg-[#F4EDE3]/65 border border-[#EBD5C7] rounded-md p-3">
+                        <div className="font-mono text-[11px] font-medium text-[#8A7567] mb-1.5">
                           Structured Output Summary
                         </div>
-                        <pre className="font-mono text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap">
+                        <pre className="font-mono text-[11px] text-[#39312C] overflow-x-auto whitespace-pre-wrap">
                           {JSON.stringify(rec.outputSummary, null, 2)}
                         </pre>
                       </div>
                     </div>
 
                     {rec.warnings.length > 0 && (
-                      <div className="text-xs text-amber-400 space-y-1">
+                      <div className="text-xs text-[#B37E20] space-y-1">
                         {rec.warnings.map((w, i) => (
                           <div key={i}>Warning: {w}</div>
                         ))}
                       </div>
                     )}
                     {rec.errors.length > 0 && (
-                      <div className="text-xs text-red-400 space-y-1">
+                      <div className="text-xs text-[#C94F45] space-y-1">
                         {rec.errors.map((err, i) => (
                           <div key={i}>Error: {err}</div>
                         ))}

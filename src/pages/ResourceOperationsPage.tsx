@@ -112,63 +112,63 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
       />
 
       {/* Aggregate Inventory Balance */}
-      <div className="grid grid-cols-1 md:grid-cols-4 border border-[#233042] bg-[#111923] rounded divide-y md:divide-y-0 md:divide-x divide-[#233042]">
+      <div className="grid grid-cols-1 md:grid-cols-4 border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg divide-y md:divide-y-0 md:divide-x divide-[#EBD5C7] shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
         <div className="p-4">
-          <div className="text-xs text-slate-400">Drinking Water Reserve</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-slate-100">
+          <div className="text-xs text-[#8A7567]">Drinking Water Reserve</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#39312C]">
             {totals.availWater.toLocaleString()} L{' '}
-            <span className="text-xs font-normal text-slate-500">avail</span>
+            <span className="text-xs font-normal text-[#8A7567]">avail</span>
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
+          <div className="mt-1 font-mono text-xs text-[#8A7567]">
             Alloc: {totals.allocWater.toLocaleString()} L · Cap: {totals.initWater.toLocaleString()} L
           </div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-400">Emergency Food Packets</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-slate-100">
+          <div className="text-xs text-[#8A7567]">Emergency Food Packets</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#39312C]">
             {totals.availFood.toLocaleString()}{' '}
-            <span className="text-xs font-normal text-slate-500">avail</span>
+            <span className="text-xs font-normal text-[#8A7567]">avail</span>
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
+          <div className="mt-1 font-mono text-xs text-[#8A7567]">
             Alloc: {totals.allocFood.toLocaleString()} · Cap: {totals.initFood.toLocaleString()}
           </div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-400">Medical Kits</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-slate-100">
+          <div className="text-xs text-[#8A7567]">Medical Kits</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#39312C]">
             {totals.availMed.toLocaleString()}{' '}
-            <span className="text-xs font-normal text-slate-500">avail</span>
+            <span className="text-xs font-normal text-[#8A7567]">avail</span>
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
+          <div className="mt-1 font-mono text-xs text-[#8A7567]">
             Alloc: {totals.allocMed.toLocaleString()} · Cap: {totals.initMed.toLocaleString()}
           </div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-400">Emergency Supply Kits</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-slate-100">
+          <div className="text-xs text-[#8A7567]">Emergency Supply Kits</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#39312C]">
             {totals.availEmerg.toLocaleString()}{' '}
-            <span className="text-xs font-normal text-slate-500">avail</span>
+            <span className="text-xs font-normal text-[#8A7567]">avail</span>
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
+          <div className="mt-1 font-mono text-xs text-[#8A7567]">
             Alloc: {totals.allocEmerg.toLocaleString()} · Cap: {totals.initEmerg.toLocaleString()}
           </div>
         </div>
       </div>
 
       {/* Warehouse Stock Table */}
-      <div className="border border-[#233042] bg-[#111923] rounded overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#233042] bg-[#151F2B] flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-100">
+      <div className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg overflow-hidden shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
+        <div className="px-4 py-3 border-b border-[#EBD5C7] bg-[#EBD5C7]/35 flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-[#39312C]">
             Relief Warehouse Inventory Matrix
           </h3>
-          <span className="font-mono text-xs text-slate-400">
+          <span className="font-mono text-xs text-[#8A7567]">
             Invariant enforced: Available Stock &ge; 0
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#233042] text-xs text-slate-400">
+              <tr className="border-b border-[#EBD5C7] bg-[#F4EDE3]/60 text-xs text-[#8A7567]">
                 <th className="py-3 px-4 font-medium">Warehouse</th>
                 <th className="py-3 px-4 font-medium">Status</th>
                 <th className="py-3 px-4 font-medium text-right">Water Avail / Alloc</th>
@@ -177,12 +177,12 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
                 <th className="py-3 px-4 font-medium text-right">Emergency Avail / Alloc</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1D2836] text-xs">
+            <tbody className="divide-y divide-[#EBD5C7]/60 text-xs">
               {state.warehouses.map((wh) => (
-                <tr key={wh.id} className="hover:bg-[#16202C] transition-colors">
+                <tr key={wh.id} className="hover:bg-[#F4EDE3]/55 transition-colors">
                   <td className="py-3 px-4">
-                    <div className="font-medium text-slate-100">{wh.name}</div>
-                    <div className="font-mono text-slate-500">
+                    <div className="font-medium text-[#39312C]">{wh.name}</div>
+                    <div className="font-mono text-[#8A7567]">
                       {wh.id} · {wh.city} ({wh.coordinates.lat.toFixed(3)}°N,{' '}
                       {wh.coordinates.lng.toFixed(3)}°E)
                     </div>
@@ -190,27 +190,27 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
                   <td className="py-3 px-4">
                     <ConditionLabel condition={wh.operationalStatus} />
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     {wh.availableStock.waterLiters.toLocaleString()} L /{' '}
-                    <span className="text-sky-400">
+                    <span className="text-[#914B37] font-medium">
                       {wh.allocatedStock.waterLiters.toLocaleString()} L
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     {wh.availableStock.foodPackets.toLocaleString()} /{' '}
-                    <span className="text-sky-400">
+                    <span className="text-[#914B37] font-medium">
                       {wh.allocatedStock.foodPackets.toLocaleString()}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     {wh.availableStock.medicalKits.toLocaleString()} /{' '}
-                    <span className="text-sky-400">
+                    <span className="text-[#914B37] font-medium">
                       {wh.allocatedStock.medicalKits.toLocaleString()}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     {wh.availableStock.emergencySupplyKits.toLocaleString()} /{' '}
-                    <span className="text-sky-400">
+                    <span className="text-[#914B37] font-medium">
                       {wh.allocatedStock.emergencySupplyKits.toLocaleString()}
                     </span>
                   </td>
@@ -223,14 +223,14 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
 
       {/* Allocation vs Shortage Breakdown + Replenishment Form */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 border border-[#233042] bg-[#111923] rounded overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#233042] bg-[#151F2B]">
-            <h3 className="text-sm font-semibold text-slate-100">
+        <div className="lg:col-span-7 border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg overflow-hidden shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
+          <div className="px-4 py-3 border-b border-[#EBD5C7] bg-[#EBD5C7]/35">
+            <h3 className="text-sm font-semibold text-[#39312C]">
               Village Demand Allocation &amp; Shortages
             </h3>
           </div>
           {allocations.length === 0 ? (
-            <div className="p-5 text-xs text-slate-500">
+            <div className="p-5 text-xs text-[#8A7567]">
               Run INITIATE SWARM RESPONSE to calculate 72-hour relief demand, bounded warehouse
               allocations, and unmet deficits.
             </div>
@@ -238,7 +238,7 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#233042] text-xs text-slate-400">
+                  <tr className="border-b border-[#EBD5C7] bg-[#F4EDE3]/60 text-xs text-[#8A7567]">
                     <th className="py-2.5 px-4 font-medium">Village</th>
                     <th className="py-2.5 px-4 font-medium text-right">Water (Short)</th>
                     <th className="py-2.5 px-4 font-medium text-right">Food (Short)</th>
@@ -246,49 +246,49 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
                     <th className="py-2.5 px-4 font-medium text-right">Emerg (Short)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1D2836] text-xs font-mono">
+                <tbody className="divide-y divide-[#EBD5C7]/60 text-xs font-mono">
                   {allocations.map((row, idx) => (
-                    <tr key={row.incidentId ?? `${row.village}-${idx}`} className="hover:bg-[#16202C]">
-                      <td className="py-2.5 px-4 font-sans font-medium text-slate-200">
+                    <tr key={row.incidentId ?? `${row.village}-${idx}`} className="hover:bg-[#F4EDE3]/55">
+                      <td className="py-2.5 px-4 font-sans font-medium text-[#39312C]">
                         {row.village}
                       </td>
-                      <td className="py-2.5 px-4 text-right text-slate-200">
+                      <td className="py-2.5 px-4 text-right text-[#39312C]">
                         {row.allocatedWaterL.toLocaleString()}L{' '}
                         <span
                           className={
-                            row.shortageWaterL > 0 ? 'text-amber-400' : 'text-emerald-400'
+                            row.shortageWaterL > 0 ? 'text-[#B37E20]' : 'text-[#5E664C]'
                           }
                         >
                           ({row.shortageWaterL > 0 ? `-${row.shortageWaterL.toLocaleString()}L` : '0'})
                         </span>
                       </td>
-                      <td className="py-2.5 px-4 text-right text-slate-200">
+                      <td className="py-2.5 px-4 text-right text-[#39312C]">
                         {row.allocatedFood.toLocaleString()}{' '}
                         <span
                           className={
-                            row.shortageFood > 0 ? 'text-amber-400' : 'text-emerald-400'
+                            row.shortageFood > 0 ? 'text-[#B37E20]' : 'text-[#5E664C]'
                           }
                         >
                           ({row.shortageFood > 0 ? `-${row.shortageFood.toLocaleString()}` : '0'})
                         </span>
                       </td>
-                      <td className="py-2.5 px-4 text-right text-slate-200">
+                      <td className="py-2.5 px-4 text-right text-[#39312C]">
                         {row.allocatedMedical.toLocaleString()}{' '}
                         <span
                           className={
-                            row.shortageMedical > 0 ? 'text-amber-400' : 'text-emerald-400'
+                            row.shortageMedical > 0 ? 'text-[#B37E20]' : 'text-[#5E664C]'
                           }
                         >
                           ({row.shortageMedical > 0 ? `-${row.shortageMedical.toLocaleString()}` : '0'})
                         </span>
                       </td>
-                      <td className="py-2.5 px-4 text-right text-slate-200">
+                      <td className="py-2.5 px-4 text-right text-[#39312C]">
                         {(row.allocatedEmergency ?? 0).toLocaleString()}{' '}
                         <span
                           className={
                             (row.shortageEmergency ?? 0) > 0
-                              ? 'text-amber-400'
-                              : 'text-emerald-400'
+                              ? 'text-[#B37E20]'
+                              : 'text-[#5E664C]'
                           }
                         >
                           (
@@ -308,33 +308,33 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
 
         <form
           onSubmit={handleReplenish}
-          className="lg:col-span-5 border border-[#233042] bg-[#111923] rounded p-4 space-y-4"
+          className="lg:col-span-5 border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-4 space-y-4 shadow-[0_1px_3px_rgba(57,49,44,0.06)]"
         >
-          <div className="border-b border-[#233042] pb-2.5">
-            <h3 className="text-sm font-semibold text-slate-100">Depot Replenishment</h3>
-            <p className="text-xs text-slate-400">
+          <div className="border-b border-[#EBD5C7] pb-2.5">
+            <h3 className="text-sm font-semibold text-[#39312C]">Depot Replenishment</h3>
+            <p className="text-xs text-[#8A7567]">
               Inject additional simulated relief stock into a warehouse to resolve deficits.
             </p>
           </div>
 
           {error && (
-            <div role="alert" className="p-2.5 border border-red-900/60 bg-red-950/30 rounded text-xs text-red-300">
+            <div role="alert" className="p-2.5 border border-[#C94F45]/35 bg-[#C94F45]/10 rounded-md text-xs text-[#C94F45]">
               {error}
             </div>
           )}
           {feedback && (
-            <div role="status" className="p-2.5 border border-sky-900/60 bg-sky-950/30 rounded text-xs text-sky-300">
+            <div role="status" className="p-2.5 border border-[#788064]/35 bg-[#788064]/10 rounded-md text-xs text-[#5E664C]">
               {feedback}
             </div>
           )}
 
           <div className="space-y-3 text-xs">
             <label className="block space-y-1">
-              <span className="text-slate-400">Target Warehouse</span>
+              <span className="text-[#39312C] font-medium">Target Warehouse</span>
               <select
                 value={selectedWarehouseId}
                 onChange={(e) => setSelectedWarehouseId(e.target.value)}
-                className="w-full px-3 py-2 bg-[#0B1118] border border-[#233042] rounded text-slate-100"
+                className="w-full px-3 py-2 bg-[#FFFCF7] border border-[#D9C0B0] rounded-md text-[#39312C]"
               >
                 {state.warehouses.map((w) => (
                   <option key={w.id} value={w.id}>
@@ -346,47 +346,47 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <label className="space-y-1">
-                <span className="text-slate-400">Water (L)</span>
+                <span className="text-[#39312C] font-medium">Water (L)</span>
                 <input
                   type="number"
                   min="0"
                   step="1"
                   value={waterAdd}
                   onChange={(e) => setWaterAdd(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-[#0B1118] border border-[#233042] rounded font-mono text-slate-100"
+                  className="w-full px-2.5 py-2 bg-[#FFFCF7] border border-[#D9C0B0] rounded-md font-mono text-[#39312C]"
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-slate-400">Food Pkts</span>
+                <span className="text-[#39312C] font-medium">Food Pkts</span>
                 <input
                   type="number"
                   min="0"
                   step="1"
                   value={foodAdd}
                   onChange={(e) => setFoodAdd(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-[#0B1118] border border-[#233042] rounded font-mono text-slate-100"
+                  className="w-full px-2.5 py-2 bg-[#FFFCF7] border border-[#D9C0B0] rounded-md font-mono text-[#39312C]"
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-slate-400">Med Kits</span>
+                <span className="text-[#39312C] font-medium">Med Kits</span>
                 <input
                   type="number"
                   min="0"
                   step="1"
                   value={medAdd}
                   onChange={(e) => setMedAdd(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-[#0B1118] border border-[#233042] rounded font-mono text-slate-100"
+                  className="w-full px-2.5 py-2 bg-[#FFFCF7] border border-[#D9C0B0] rounded-md font-mono text-[#39312C]"
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-slate-400">Emerg Kits</span>
+                <span className="text-[#39312C] font-medium">Emerg Kits</span>
                 <input
                   type="number"
                   min="0"
                   step="1"
                   value={emergencyAdd}
                   onChange={(e) => setEmergencyAdd(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-[#0B1118] border border-[#233042] rounded font-mono text-slate-100"
+                  className="w-full px-2.5 py-2 bg-[#FFFCF7] border border-[#D9C0B0] rounded-md font-mono text-[#39312C]"
                 />
               </label>
             </div>
@@ -395,7 +395,7 @@ export const ResourceOperationsPage: React.FC<ResourceOperationsPageProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2 px-4 text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white rounded transition-colors disabled:opacity-50"
+            className="w-full py-2 px-4 text-xs font-semibold bg-[#B96548] hover:bg-[#914B37] text-[#FFFCF7] rounded-md shadow-xs transition-colors disabled:opacity-50"
           >
             {submitting ? 'Updating Stock...' : 'Add Replenishment Stock'}
           </button>

@@ -20,35 +20,35 @@ export const FleetOperationsPage: React.FC<FleetOperationsPageProps> = ({ state 
         subtitle="Vehicle capacity, flood-depth clearance, maintenance exclusions, and simulated staging locations."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 border border-[#233042] bg-[#111923] rounded divide-y md:divide-y-0 md:divide-x divide-[#233042]">
+      <div className="grid grid-cols-1 md:grid-cols-3 border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg divide-y md:divide-y-0 md:divide-x divide-[#EBD5C7] shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
         <div className="p-4">
-          <div className="text-xs text-slate-400">Mission-Ready Fleet</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-slate-100">
+          <div className="text-xs text-[#8A7567]">Mission-Ready Fleet</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#39312C]">
             {readyCount} / {state.vehicles.length}
           </div>
-          <div className="mt-1 text-xs text-slate-500">Units cleared for flood dispatch</div>
+          <div className="mt-1 text-xs text-[#8A7567]">Units cleared for flood dispatch</div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-400">Assigned / In Transit</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-sky-400">
+          <div className="text-xs text-[#8A7567]">Assigned / In Transit</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#B96548]">
             {assignedCount}
           </div>
-          <div className="mt-1 text-xs text-slate-500">Bound to active relief missions</div>
+          <div className="mt-1 text-xs text-[#8A7567]">Bound to active relief missions</div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-400">Grounded / Maintenance</div>
-          <div className="mt-1 font-mono text-2xl font-semibold text-amber-400">
+          <div className="text-xs text-[#8A7567]">Grounded / Maintenance</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#B37E20]">
             {maintCount}
           </div>
-          <div className="mt-1 text-xs text-slate-500">Excluded by Fleet Monitoring Agent</div>
+          <div className="mt-1 text-xs text-[#8A7567]">Excluded by Fleet Monitoring Agent</div>
         </div>
       </div>
 
-      <div className="border border-[#233042] bg-[#111923] rounded overflow-hidden">
+      <div className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg overflow-hidden shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#233042] bg-[#151F2B] text-xs text-slate-400">
+              <tr className="border-b border-[#EBD5C7] bg-[#EBD5C7]/35 text-xs text-[#8A7567]">
                 <th className="py-3 px-4 font-medium">Callsign / ID</th>
                 <th className="py-3 px-4 font-medium">Vehicle Class</th>
                 <th className="py-3 px-4 font-medium">Status</th>
@@ -59,43 +59,43 @@ export const FleetOperationsPage: React.FC<FleetOperationsPageProps> = ({ state 
                 <th className="py-3 px-4 font-medium">Simulated Staging Location</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1D2836] text-xs">
+            <tbody className="divide-y divide-[#EBD5C7]/60 text-xs">
               {state.vehicles.map((veh) => (
-                <tr key={veh.id} className="hover:bg-[#16202C] transition-colors">
+                <tr key={veh.id} className="hover:bg-[#F4EDE3]/55 transition-colors">
                   <td className="py-3 px-4">
-                    <div className="font-mono font-semibold text-slate-100">{veh.callsign}</div>
-                    <div className="font-mono text-slate-500">{veh.id}</div>
+                    <div className="font-mono font-semibold text-[#39312C]">{veh.callsign}</div>
+                    <div className="font-mono text-[#8A7567]">{veh.id}</div>
                   </td>
                   <td className="py-3 px-4">
-                    <div className="text-slate-200">{veh.type}</div>
-                    <div className="text-slate-500">{veh.operationalCondition}</div>
+                    <div className="text-[#39312C] font-medium">{veh.type}</div>
+                    <div className="text-[#8A7567]">{veh.operationalCondition}</div>
                   </td>
                   <td className="py-3 px-4">
                     <ConditionLabel condition={veh.status} />
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     <div>{veh.capacity.maxPayloadKg.toLocaleString()} kg</div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[11px] text-[#8A7567]">
                       {veh.capacity.waterLiters.toLocaleString()}L ·{' '}
                       {veh.capacity.foodPackets.toLocaleString()}F · {veh.capacity.medicalKits}M ·{' '}
                       {veh.capacity.emergencySupplyKits}E
                     </div>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     {veh.maxFloodDepthMeters.toFixed(2)} m{' '}
-                    <span className="text-slate-500">
+                    <span className="text-[#8A7567]">
                       ({veh.floodCapable ? 'High-Water' : 'Std'})
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-200">
+                  <td className="py-3 px-4 text-right font-mono text-[#39312C]">
                     {veh.fuelPercent}%
                   </td>
-                  <td className="py-3 px-4 font-mono text-sky-400">
+                  <td className="py-3 px-4 font-mono font-medium text-[#914B37]">
                     {veh.assignedMissionId ?? '—'}
                   </td>
                   <td className="py-3 px-4">
-                    <div className="text-slate-300">{veh.currentLocationLabel}</div>
-                    <div className="font-mono text-[11px] text-slate-500">
+                    <div className="text-[#39312C]">{veh.currentLocationLabel}</div>
+                    <div className="font-mono text-[11px] text-[#8A7567]">
                       {veh.simulatedCoordinates.lat.toFixed(4)}°N,{' '}
                       {veh.simulatedCoordinates.lng.toFixed(4)}°E
                     </div>

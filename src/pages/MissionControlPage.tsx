@@ -43,7 +43,7 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
             type="button"
             disabled={isExecuting}
             onClick={onInitiateSwarm}
-            className="px-4 py-2 text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-50 text-white rounded transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold bg-[#B96548] hover:bg-[#914B37] disabled:opacity-50 text-[#FFFCF7] rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0"
           >
             {isExecuting ? 'Coordinating...' : 'Re-Generate Missions'}
           </button>
@@ -51,17 +51,17 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
       />
 
       {error && (
-        <div role="alert" className="p-3 border border-red-900/60 bg-red-950/30 rounded text-xs text-red-300">
+        <div role="alert" className="p-3 border border-[#C94F45]/35 bg-[#C94F45]/10 rounded-md text-xs text-[#C94F45]">
           {error}
         </div>
       )}
 
       {state.missions.length === 0 ? (
-        <div className="border border-[#233042] bg-[#111923] rounded p-8 text-center space-y-3">
-          <div className="text-base font-semibold text-slate-200">
+        <div className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-8 text-center space-y-3 shadow-[0_1px_3px_rgba(57,49,44,0.06)]">
+          <div className="text-base font-semibold text-[#39312C]">
             No Coordinated Relief Missions Active
           </div>
-          <p className="text-xs text-slate-400 max-w-lg mx-auto">
+          <p className="text-xs text-[#8A7567] max-w-lg mx-auto">
             Click INITIATE SWARM RESPONSE to run all five autonomous agents and generate
             prioritized relief missions for Avanigadda, Repalle, and Amalapuram.
           </p>
@@ -69,7 +69,7 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
             type="button"
             disabled={isExecuting}
             onClick={onInitiateSwarm}
-            className="px-5 py-2.5 text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white rounded transition-colors"
+            className="px-5 py-2.5 text-xs font-semibold bg-[#B96548] hover:bg-[#914B37] text-[#FFFCF7] rounded-md shadow-xs transition-colors"
           >
             INITIATE SWARM RESPONSE
           </button>
@@ -79,20 +79,20 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
           {state.missions.map((m) => (
             <div
               key={m.id}
-              className="border border-[#233042] bg-[#111923] rounded p-5 space-y-4"
+              className="border border-[#EBD5C7] bg-[#FFFCF7] rounded-lg p-5 space-y-4 shadow-[0_1px_3px_rgba(57,49,44,0.06)]"
             >
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-3 border-b border-[#1D2836]">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-3 border-b border-[#EBD5C7]">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-sky-400">
+                    <span className="font-mono text-xs font-semibold text-[#B96548]">
                       PRIORITY #{m.priorityRank} · {m.priorityLevel.toUpperCase()} ({m.priorityScore}/100)
                     </span>
-                    <span className="text-slate-600" aria-hidden="true">
+                    <span className="text-[#EBD5C7]" aria-hidden="true">
                       /
                     </span>
                     <ConditionLabel condition={m.status} />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-100 mt-1">
+                  <h3 className="text-lg font-semibold text-[#39312C] mt-1">
                     {m.missionCode} — {m.warehouseName} to {m.villageName}
                   </h3>
                 </div>
@@ -108,7 +108,7 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
                       m.status === 'Hold - Shortage'
                     }
                     onClick={() => handleAdvance(m.id, 'In Transit', 60)}
-                    className="px-3 py-1.5 text-xs font-medium bg-[#1A2636] hover:bg-[#233349] disabled:opacity-40 border border-[#33465E] text-slate-100 rounded transition-colors whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-medium bg-[#FFFCF7] hover:bg-[#EBD5C7]/50 disabled:opacity-40 border border-[#D9C0B0] text-[#39312C] rounded-md transition-colors whitespace-nowrap"
                   >
                     Mark In Transit
                   </button>
@@ -121,7 +121,7 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
                       m.status === 'Hold - Shortage'
                     }
                     onClick={() => handleAdvance(m.id, 'Delivered', 100)}
-                    className="px-3 py-1.5 text-xs font-medium bg-emerald-700/80 hover:bg-emerald-600/80 disabled:opacity-40 text-white rounded transition-colors whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-medium bg-[#788064] hover:bg-[#5E664C] disabled:opacity-40 text-[#FFFCF7] rounded-md transition-colors whitespace-nowrap"
                   >
                     Confirm Delivered
                   </button>
@@ -130,41 +130,41 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
 
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-xs">
                 <div>
-                  <div className="text-slate-500">Assigned Vehicle</div>
-                  <div className="font-mono text-slate-200 mt-0.5">
+                  <div className="text-[#8A7567]">Assigned Vehicle</div>
+                  <div className="font-mono text-[#39312C] font-medium mt-0.5">
                     {m.vehicleCallsign ?? 'Unassigned'} ({m.vehicleId ?? '—'})
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Selected Safe Route</div>
-                  <div className="text-slate-200 mt-0.5">
-                    {m.routeName} <span className="font-mono text-slate-400">({m.routeId})</span>
+                  <div className="text-[#8A7567]">Selected Safe Route</div>
+                  <div className="text-[#39312C] font-medium mt-0.5">
+                    {m.routeName} <span className="font-mono text-[#8A7567]">({m.routeId})</span>
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Distance &amp; ETA</div>
-                  <div className="font-mono text-slate-200 mt-0.5">
+                  <div className="text-[#8A7567]">Distance &amp; ETA</div>
+                  <div className="font-mono text-[#39312C] font-medium mt-0.5">
                     {m.distanceKm} km · {m.estimatedMinutes} min
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Dispatched Cargo</div>
-                  <div className="font-mono text-slate-200 mt-0.5">
+                  <div className="text-[#8A7567]">Dispatched Cargo</div>
+                  <div className="font-mono text-[#39312C] font-medium mt-0.5">
                     {m.cargo.waterLiters.toLocaleString()}L · {m.cargo.foodPackets.toLocaleString()}F ·{' '}
                     {m.cargo.medicalKits}M · {m.cargo.emergencySupplyKits}E
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Unmet Shortage</div>
+                  <div className="text-[#8A7567]">Unmet Shortage</div>
                   <div
-                    className={`font-mono mt-0.5 ${
+                    className={`font-mono font-medium mt-0.5 ${
                       m.unmetShortage.waterLiters +
                         m.unmetShortage.foodPackets +
                         m.unmetShortage.medicalKits +
                         m.unmetShortage.emergencySupplyKits >
                       0
-                        ? 'text-amber-400'
-                        : 'text-emerald-400'
+                        ? 'text-[#B37E20]'
+                        : 'text-[#5E664C]'
                     }`}
                   >
                     {m.unmetShortage.waterLiters.toLocaleString()}L ·{' '}
@@ -177,39 +177,39 @@ export const MissionControlPage: React.FC<MissionControlPageProps> = ({
               {/* Delivery Progress Bar */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400">Mission Execution Progress</span>
-                  <span className="font-mono text-slate-200">{m.progressPercent}%</span>
+                  <span className="text-[#8A7567]">Mission Execution Progress</span>
+                  <span className="font-mono font-medium text-[#39312C]">{m.progressPercent}%</span>
                 </div>
-                <div className="w-full h-1.5 bg-[#0B1118] rounded overflow-hidden">
+                <div className="w-full h-1.5 bg-[#EBD5C7]/60 rounded overflow-hidden">
                   <div
                     className={`h-full transition-all duration-300 ${
                       m.status === 'Delivered'
-                        ? 'bg-emerald-500'
+                        ? 'bg-[#788064]'
                         : m.status === 'Hold - Unreachable'
-                          ? 'bg-red-500'
+                          ? 'bg-[#C94F45]'
                           : m.status === 'Hold - Shortage'
-                            ? 'bg-amber-500'
-                            : 'bg-sky-500'
+                            ? 'bg-[#D9A441]'
+                            : 'bg-[#B96548]'
                     }`}
                     style={{ width: `${m.progressPercent}%` }}
                   />
                 </div>
               </div>
 
-              <div className="space-y-1 text-xs text-slate-400 leading-relaxed">
+              <div className="space-y-1 text-xs text-[#8A7567] leading-relaxed">
                 <div>
-                  <span className="text-slate-300 font-medium">Priority &amp; Route: </span>
+                  <span className="text-[#39312C] font-medium">Priority &amp; Route: </span>
                   {m.rationale}
                 </div>
                 <div>
-                  <span className="text-slate-300 font-medium">Vehicle Allocation: </span>
+                  <span className="text-[#39312C] font-medium">Vehicle Allocation: </span>
                   {m.vehicleSelectionReason}
                 </div>
               </div>
 
               {m.warnings.length > 0 && (
-                <div className="pt-2 border-t border-[#1D2836] flex items-start gap-2 text-xs text-amber-400">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <div className="pt-2 border-t border-[#EBD5C7]/60 flex items-start gap-2 text-xs text-[#B37E20]">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#D9A441]" />
                   <div className="space-y-0.5">
                     {m.warnings.map((w, idx) => (
                       <div key={idx}>{w}</div>

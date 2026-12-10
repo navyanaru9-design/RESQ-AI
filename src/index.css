@@ -2,7 +2,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --font-display: 'Outfit', system-ui, sans-serif;
     --font-sans: 'Public Sans', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -10,8 +10,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #0b1118;
-    color: #e2e8f0;
+    background-color: #f4ede3;
+    color: #39312c;
   }
 
   h1, h2, h3, .font-display {
@@ -24,26 +24,86 @@
   }
 
   :focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid #b96548;
     outline-offset: 2px;
   }
 }
 
-/* Subtle tactical scrollbar */
+/* Warm terracotta & sand scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b1118;
+  background: #f4ede3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #233042;
+  background: #ebd5c7;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #33465e;
+  background: #8a7567;
+}
+
+/* Leaflet overrides harmonized with Terracotta & Sand theme */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #dce3dc;
+  min-height: 360px;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(255, 252, 247, 0.92) !important;
+  color: #39312c !important;
+  border-top: 1px solid #ebd5c7;
+  border-left: 1px solid #ebd5c7;
+  border-top-left-radius: 4px;
+  font-size: 10.5px !important;
+  padding: 2px 7px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #914b37 !important;
+  text-decoration: underline;
+}
+
+.resq-leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-tooltip.resq-map-tooltip {
+  background-color: #fffcf7;
+  border: 1px solid #ebd5c7;
+  color: #39312c;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(57, 49, 44, 0.12);
+}
+
+.leaflet-tooltip.resq-map-tooltip::before {
+  border-top-color: #ebd5c7;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: #fffcf7;
+  color: #39312c;
+  border: 1px solid #ebd5c7;
+  box-shadow: 0 3px 10px rgba(57, 49, 44, 0.14);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-family: var(--font-sans);
 }
