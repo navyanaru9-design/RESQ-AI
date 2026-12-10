@@ -1,0 +1,6 @@
+{
+  "name": "RESQ.AI",
+  "description": "Autonomous Disaster Response and Supply Chain Logistics Swarm — Intelligence that coordinates action when every minute matters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
